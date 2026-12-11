@@ -63,10 +63,10 @@ export default function SignupPage() {
   })
 
   const coachOptions = [
-    { value: 'none', label: '🚫 No Coach' },
+    { value: 'none', label: 'No Coach' },
     ...coaches.map((c) => ({
       value: c._id,
-      label: `🏋️ ${c.name} (${c.email})`,
+      label: `${c.name} (${c.email})`,
     })),
   ]
 

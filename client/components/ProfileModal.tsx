@@ -34,11 +34,7 @@ export default function ProfileModal({ opened, onClose }: ProfileModalProps) {
   const currentCoachObj =
     typeof user?.coachId === 'object' && user?.coachId !== null ? user.coachId : null
   const currentCoachIdStr =
-    typeof user?.coachId === 'string'
-      ? user.coachId
-      : currentCoachObj
-      ? currentCoachObj._id
-      : ''
+    typeof user?.coachId === 'string' ? user.coachId : currentCoachObj ? currentCoachObj._id : ''
 
   const [selectedCoachId, setSelectedCoachId] = useState<string | null>(currentCoachIdStr || 'none')
 
@@ -48,8 +44,8 @@ export default function ProfileModal({ opened, onClose }: ProfileModalProps) {
         typeof user.coachId === 'object' && user.coachId !== null
           ? user.coachId._id
           : typeof user.coachId === 'string'
-          ? user.coachId
-          : 'none'
+            ? user.coachId
+            : 'none'
       setSelectedCoachId(cId || 'none')
     }
   }, [opened, user])
@@ -59,10 +55,10 @@ export default function ProfileModal({ opened, onClose }: ProfileModalProps) {
   const isCoach = user.role === 'coach'
 
   const selectOptions = [
-    { value: 'none', label: '🚫 No Coach Assigned' },
+    { value: 'none', label: 'No Coach Assigned' },
     ...coaches.map((c) => ({
       value: c._id,
-      label: `🏋️ ${c.name} (${c.email})`,
+      label: `${c.name} (${c.email})`,
     })),
   ]
 
@@ -95,7 +91,10 @@ export default function ProfileModal({ opened, onClose }: ProfileModalProps) {
       opened={opened}
       onClose={onClose}
       title={
-        <Title order={4} fw={700}>
+        <Title
+          order={4}
+          fw={700}
+        >
           {isCoach ? 'My Profile' : 'My Profile & Coach'}
         </Title>
       }
@@ -103,19 +102,41 @@ export default function ProfileModal({ opened, onClose }: ProfileModalProps) {
       size="md"
       radius="md"
     >
-      <Stack gap="lg" py="xs">
+      <Stack
+        gap="lg"
+        py="xs"
+      >
         {/* User Card */}
-        <Paper withBorder p="md" radius="md" style={{ background: '#f8fafc' }}>
-          <Group justify="space-between" align="center">
+        <Paper
+          withBorder
+          p="md"
+          radius="md"
+          style={{ background: '#f8fafc' }}
+        >
+          <Group
+            justify="space-between"
+            align="center"
+          >
             <Group gap="md">
-              <Avatar color={isCoach ? 'violet' : 'cobaltBlue'} size="lg" radius="xl">
+              <Avatar
+                color={isCoach ? 'violet' : 'cobaltBlue'}
+                size="lg"
+                radius="xl"
+              >
                 {user.name.charAt(0).toUpperCase()}
               </Avatar>
               <Box>
-                <Text fw={700} size="lg" lh={1.2}>
+                <Text
+                  fw={700}
+                  size="lg"
+                  lh={1.2}
+                >
                   {user.name}
                 </Text>
-                <Text size="sm" c="dimmed">
+                <Text
+                  size="sm"
+                  c="dimmed"
+                >
                   {user.email}
                 </Text>
               </Box>
@@ -134,86 +155,140 @@ export default function ProfileModal({ opened, onClose }: ProfileModalProps) {
 
         {isCoach ? (
           <Group justify="flex-end">
-            <Button variant="default" onClick={onClose}>
+            <Button
+              variant="default"
+              onClick={onClose}
+            >
               Close
             </Button>
           </Group>
         ) : (
           <>
-            <Divider label="Coach Assignment" labelPosition="left" />
+            <Divider
+              label="Coach Assignment"
+              labelPosition="left"
+            />
             <Stack gap="md">
-            <Box>
-              <Text size="xs" fw={700} c="dimmed" tt="uppercase" style={{ letterSpacing: '0.05em' }} mb={4}>
-                Currently Assigned Coach
-              </Text>
-              {currentCoachObj ? (
-                <Paper
-                  withBorder
-                  p="sm"
-                  radius="md"
-                  style={{ borderLeft: '4px solid var(--mantine-color-cobaltBlue-6)' }}
+              <Box>
+                <Text
+                  size="xs"
+                  fw={700}
+                  c="dimmed"
+                  tt="uppercase"
+                  style={{ letterSpacing: '0.05em' }}
+                  mb={4}
                 >
-                  <Group justify="space-between">
-                    <Box>
-                      <Text fw={600} size="sm">
-                        {currentCoachObj.name}
+                  Currently Assigned Coach
+                </Text>
+                {currentCoachObj ? (
+                  <Paper
+                    withBorder
+                    p="sm"
+                    radius="md"
+                    style={{ borderLeft: '4px solid var(--mantine-color-cobaltBlue-6)' }}
+                  >
+                    <Group justify="space-between">
+                      <Box>
+                        <Text
+                          fw={600}
+                          size="sm"
+                        >
+                          {currentCoachObj.name}
+                        </Text>
+                        <Text
+                          size="xs"
+                          c="dimmed"
+                        >
+                          {currentCoachObj.email}
+                        </Text>
+                      </Box>
+                      <Badge
+                        color="green"
+                        variant="light"
+                        size="xs"
+                      >
+                        Active Coach
+                      </Badge>
+                    </Group>
+                  </Paper>
+                ) : (
+                  <Paper
+                    withBorder
+                    p="sm"
+                    radius="md"
+                    style={{ background: '#fff9db' }}
+                  >
+                    <Group gap="xs">
+                      <UserX
+                        size={16}
+                        color="var(--mantine-color-yellow-8)"
+                      />
+                      <Text
+                        size="sm"
+                        c="yellow.9"
+                        fw={500}
+                      >
+                        No coach is currently assigned to your profile.
                       </Text>
-                      <Text size="xs" c="dimmed">
-                        {currentCoachObj.email}
-                      </Text>
-                    </Box>
-                    <Badge color="green" variant="light" size="xs">
-                      Active Coach
-                    </Badge>
-                  </Group>
-                </Paper>
-              ) : (
-                <Paper withBorder p="sm" radius="md" style={{ background: '#fff9db' }}>
-                  <Group gap="xs">
-                    <UserX size={16} color="var(--mantine-color-yellow-8)" />
-                    <Text size="sm" c="yellow.9" fw={500}>
-                      No coach is currently assigned to your profile.
-                    </Text>
-                  </Group>
-                </Paper>
-              )}
-            </Box>
+                    </Group>
+                  </Paper>
+                )}
+              </Box>
 
-            <Box>
-              <Text size="sm" fw={600} mb={6}>
-                Select or Change Coach
-              </Text>
-              <Select
-                data={selectOptions}
-                value={selectedCoachId}
-                onChange={setSelectedCoachId}
-                searchable
-                clearable
-                nothingFoundMessage="No coaches found"
-                placeholder="Search or select a coach..."
-                disabled={isLoadingCoaches}
-                size="md"
-                comboboxProps={{ shadow: 'md', transitionProps: { transition: 'pop', duration: 200 } }}
-              />
-              <Text size="xs" c="dimmed" mt={4}>
-                Choose a coach from the dropdown or select &quot;No Coach Assigned&quot; if you want to train independently.
-              </Text>
-            </Box>
+              <Box>
+                <Text
+                  size="sm"
+                  fw={600}
+                  mb={6}
+                >
+                  Select or Change Coach
+                </Text>
+                <Select
+                  data={selectOptions}
+                  value={selectedCoachId}
+                  onChange={setSelectedCoachId}
+                  searchable
+                  clearable
+                  nothingFoundMessage="No coaches found"
+                  placeholder="Search or select a coach..."
+                  disabled={isLoadingCoaches}
+                  size="md"
+                  comboboxProps={{
+                    shadow: 'md',
+                    transitionProps: { transition: 'pop', duration: 200 },
+                  }}
+                />
+                <Text
+                  size="xs"
+                  c="dimmed"
+                  mt={4}
+                >
+                  Choose a coach from the dropdown or select &quot;No Coach Assigned&quot; if you
+                  want to train independently.
+                </Text>
+              </Box>
 
-            <Group justify="flex-end" mt="xs">
-              <Button variant="default" onClick={onClose} disabled={isAssigningCoach}>
-                Cancel
-              </Button>
-              <Button
-                onClick={handleSaveCoach}
-                loading={isAssigningCoach}
-                color="cobaltBlue"
-                fw={600}
+              <Group
+                justify="flex-end"
+                mt="xs"
               >
-                Save Coach Settings
-              </Button>
-            </Group>
-          </Stack>
+                <Button
+                  variant="default"
+                  onClick={onClose}
+                  disabled={isAssigningCoach}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={handleSaveCoach}
+                  loading={isAssigningCoach}
+                  color="cobaltBlue"
+                  fw={600}
+                >
+                  Save Coach Settings
+                </Button>
+              </Group>
+            </Stack>
           </>
         )}
       </Stack>

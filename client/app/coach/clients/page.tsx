@@ -175,7 +175,7 @@ export default function CoachClientsPage() {
                         </Text>
                         {activeDietName ? (
                           <Badge color="teal" variant="light" size="xs" radius="sm">
-                            🥗 {activeDietName}
+                            {activeDietName}
                           </Badge>
                         ) : (
                           <Text size="xs" c="gray.5" fs="italic">
@@ -190,7 +190,7 @@ export default function CoachClientsPage() {
                         </Text>
                         {activeWorkoutName ? (
                           <Badge color="cobaltBlue" variant="light" size="xs" radius="sm">
-                            🏋️ {activeWorkoutName}
+                            {activeWorkoutName}
                           </Badge>
                         ) : (
                           <Text size="xs" c="gray.5" fs="italic">
